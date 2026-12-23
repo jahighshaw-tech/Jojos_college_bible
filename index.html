@@ -8,7 +8,25 @@
 	<title>Jojos College Bible</title>
 	<link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="gift-opening">
+	<div class="gift-intro" role="dialog" aria-label="Opening your gift">
+		<div class="gift-stage">
+			<p class="gift-kicker">a little gift for Jojo</p>
+			<div class="gift-box" aria-hidden="true">
+				<div class="gift-lid">
+					<span class="gift-ribbon gift-ribbon-horizontal"></span>
+					<span class="gift-ribbon gift-ribbon-vertical"></span>
+					<span class="gift-bow gift-bow-left"></span>
+					<span class="gift-bow gift-bow-right"></span>
+					<span class="gift-bow-knot"></span>
+				</div>
+				<div class="gift-flap gift-flap-left"></div>
+				<div class="gift-flap gift-flap-right"></div>
+				<div class="gift-note">for you ♡</div>
+			</div>
+			<button class="gift-skip" type="button">open it for me ↓</button>
+		</div>
+	</div>
 	<header class="site-header">
 		<div class="header-inner">
 			<a class="wordmark" href="index.html" aria-label="Jojos College Bible home">Jojos College Bible<img class="bow-icon" src="BowIcon.png" alt="" aria-hidden="true"></a>
@@ -156,6 +174,21 @@
 	</footer>
 	<script>
 		(() => {
+			const giftIntro = document.querySelector(".gift-intro");
+			const giftSkip = document.querySelector(".gift-skip");
+			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			let giftTimeout;
+
+			const closeGift = () => {
+				window.clearTimeout(giftTimeout);
+				if (!giftIntro || giftIntro.classList.contains("is-opening")) return;
+				giftIntro.classList.add("is-opening");
+				document.body.classList.remove("gift-opening");
+			};
+
+			giftSkip?.addEventListener("click", closeGift);
+			giftTimeout = window.setTimeout(closeGift, reduceMotion ? 120 : 2800);
+
 			const messages = [
 				"You belong!!!! Fuck what anyone else says!!.",
 				"Showing up is enough.",
