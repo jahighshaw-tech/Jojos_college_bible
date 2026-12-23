@@ -405,6 +405,97 @@ h2 {
   line-height: 1.8;
 }
 
+.sister-frame {
+  position: absolute;
+  top: 50px;
+  right: auto;
+  left: -390px;
+  width: 336px;
+  aspect-ratio: 860 / 1137;
+  margin: 0;
+  transform: rotate(4deg);
+  filter: drop-shadow(8px 10px 0 rgba(73, 52, 91, 0.16));
+}
+
+.sister-photo {
+  position: absolute;
+  z-index: 1;
+  top: 16.2%;
+  right: 20.3%;
+  bottom: 18.8%;
+  left: 20.3%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff4f7;
+  color: #756d80;
+  font-family: var(--serif);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.sister-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pink-frame-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.resources-frame {
+  position: absolute;
+  top: 50px;
+  right: -390px;
+  width: 336px;
+  aspect-ratio: 860 / 1137;
+  margin: 0;
+  transform: rotate(-4deg);
+  filter: drop-shadow(8px 10px 0 rgba(73, 52, 91, 0.16));
+}
+
+.resources-photo {
+  position: absolute;
+  z-index: 1;
+  top: 16.2%;
+  right: 20.3%;
+  bottom: 18.8%;
+  left: 20.3%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff4f7;
+  color: #756d80;
+  font-family: var(--serif);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.resources-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sister-frame figcaption,
+.resources-frame figcaption {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: -24px;
+  left: 0;
+  color: #57304b;
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -837,6 +928,27 @@ h2 {
 
 .return-button {
   margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .sister-frame {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: min(336px, 70vw);
+    margin: 0 12px 38px auto;
+    transform: rotate(3deg);
+  }
+
+  .resources-frame {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(336px, 70vw);
+    margin: 0 12px 38px auto;
+    transform: rotate(-3deg);
+  }
 }
 
 @media (max-width: 760px) {
