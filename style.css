@@ -946,7 +946,7 @@ h2 {
     top: auto;
     right: auto;
     width: min(336px, 70vw);
-    margin: 0 12px 38px auto;
+    margin: 0 auto 38px;
     transform: rotate(-3deg);
   }
 }
